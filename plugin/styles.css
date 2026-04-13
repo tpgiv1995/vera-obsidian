@@ -1,0 +1,907 @@
+/* Vera Mobile — Chat Styles
+   Matches vault theme: vera-theme.css + vera-chat.css
+   Gold brand (#C4A46B), blue accent (#518BFB), dark/transparent backgrounds */
+
+.vera-container {
+  --vera-brand: #C4A46B;
+  --vera-brand-rgb: 196, 164, 107;
+  --vera-accent: #518BFB;
+  --vera-accent-rgb: 81, 139, 251;
+  --vera-text: #e0e0e0;
+  --vera-text-muted: #888888;
+  --vera-text-faint: #555555;
+  --vera-border: #2a2a2a;
+  --vera-bg-dark: rgba(0, 0, 0, 0.25);
+  --vera-bg-darker: rgba(0, 0, 0, 0.35);
+  --vera-code-green: #34d399;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 4px !important;
+  overflow: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--vera-text);
+  background: var(--vera-bg-dark);
+}
+
+/* Header */
+.vera-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+  min-height: 40px;
+  background: var(--vera-bg-darker);
+  border-bottom: 1px solid var(--vera-border);
+  flex-shrink: 0;
+}
+
+.vera-header-title-group {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.vera-header-icon {
+  font-size: 16px;
+  color: var(--vera-brand);
+  line-height: 1;
+}
+
+.vera-header-title {
+  font-family: 'Georgia', 'Palatino', serif;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  color: var(--vera-brand);
+}
+
+.vera-header-actions {
+  display: flex;
+  gap: 4px;
+}
+
+/* Icon buttons */
+.vera-icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 4px;
+  color: var(--vera-text-muted);
+  display: flex;
+  align-items: center;
+}
+
+.vera-icon-btn:hover {
+  color: #7aa8fc;
+}
+
+.vera-icon-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Messages area */
+.vera-messages {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: transparent;
+}
+
+.vera-messages::-webkit-scrollbar { width: 6px; }
+.vera-messages::-webkit-scrollbar-track { background: transparent; }
+.vera-messages::-webkit-scrollbar-thumb { background: #333333; border-radius: 3px; }
+.vera-messages::-webkit-scrollbar-thumb:hover { background: var(--vera-accent); }
+
+/* Welcome screen */
+.vera-welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  color: var(--vera-text-muted);
+  padding: 30px 20px;
+}
+
+.vera-welcome h3 {
+  font-family: 'Georgia', 'Palatino', serif;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 0.08em;
+  color: var(--vera-brand);
+  font-size: 2em;
+  margin-bottom: 8px;
+}
+
+.vera-welcome p {
+  margin: 4px 0;
+}
+
+.vera-welcome p.vera-quote {
+  font-style: italic;
+}
+
+.is-mobile .vera-welcome p {
+  color: #b0b0b0;
+}
+
+.vera-warning {
+  color: #fbbf24;
+  font-size: 0.85em;
+  margin-top: 12px;
+}
+
+/* Message bubbles — left-border style */
+.vera-msg {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.vera-msg-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--vera-text-faint);
+  padding: 0 2px;
+}
+
+.vera-msg-user .vera-msg-label {
+  color: var(--vera-accent);
+}
+
+.vera-msg-assistant .vera-msg-label {
+  color: var(--vera-brand);
+}
+
+.vera-msg-content {
+  padding: 10px 14px;
+  border-radius: 0;
+  line-height: 1.7;
+  overflow-wrap: break-word;
+  font-size: 14px;
+  user-select: text;
+  -webkit-user-select: text;
+  cursor: text;
+}
+
+.vera-msg-user .vera-msg-content {
+  background: transparent;
+  border-left: 2px solid var(--vera-accent);
+  color: var(--vera-text);
+  max-width: 92%;
+}
+
+.vera-msg-assistant .vera-msg-content {
+  background: transparent;
+  border-left: 2px solid var(--vera-brand);
+  color: #999999;
+}
+
+.vera-msg-content strong {
+  color: var(--vera-text);
+  font-weight: 600;
+}
+
+.vera-msg-content em {
+  color: var(--vera-text-muted);
+}
+
+.vera-msg-content p {
+  margin: 0 0 0.6em 0;
+}
+
+.vera-msg-content p:last-child {
+  margin-bottom: 0;
+}
+
+.vera-msg-content a {
+  color: var(--vera-accent);
+  text-decoration: none;
+}
+
+.vera-msg-content a:hover {
+  color: #7aa8fc;
+}
+
+.vera-msg-content pre {
+  background: #0a0a0a;
+  border: 1px solid var(--vera-border);
+  border-radius: 6px;
+  padding: 1em;
+  overflow-x: auto;
+}
+
+.vera-msg-content pre code {
+  color: var(--vera-text-muted);
+  background: transparent;
+  padding: 0;
+  font-size: 13px;
+}
+
+.vera-msg-content code {
+  font-size: 12px;
+  background: #191919;
+  color: var(--vera-code-green);
+  border-radius: 3px;
+  padding: 0.15em 0.4em;
+}
+
+.vera-msg-content ul,
+.vera-msg-content ol {
+  padding-left: 1.5em;
+  margin-bottom: 0.6em;
+}
+
+.vera-msg-content th {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--vera-text-faint);
+  border-bottom: 1px solid var(--vera-border);
+}
+
+.vera-msg-content td {
+  border-bottom: 1px solid var(--vera-border);
+  font-size: 13px;
+}
+
+.vera-msg-content tr:hover {
+}
+
+.vera-error {
+  color: #f87171;
+  font-style: italic;
+}
+
+.vera-loading {
+  color: var(--vera-text-faint);
+  font-style: italic;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  animation: vera-pulse 1.5s ease-in-out infinite;
+}
+
+/* Input area */
+.vera-input-area {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 3px 3px 26px 3px;
+  border-top: none;
+  background: var(--vera-bg-darker);
+  flex-shrink: 0;
+}
+
+/* File chips */
+.vera-file-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 0 4px;
+}
+
+.vera-file-chips:empty {
+  display: none;
+}
+
+.vera-file-chip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(81, 139, 251, 0.12);
+  border: 1px solid rgba(81, 139, 251, 0.25);
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 12px;
+  color: var(--vera-text);
+}
+
+.vera-file-chip-icon {
+  display: flex;
+  color: var(--vera-accent);
+}
+
+.vera-file-chip-icon svg {
+  width: 12px;
+  height: 12px;
+}
+
+.vera-file-chip-name {
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vera-file-chip-remove {
+  display: flex;
+  cursor: pointer;
+  color: var(--vera-text-faint);
+  border-radius: 2px;
+}
+
+.vera-file-chip-remove:hover {
+  color: #f87171;
+}
+
+.vera-file-chip-remove svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* Input wrapper */
+.vera-input-wrapper {
+  display: flex;
+  align-items: flex-end;
+  gap: 1px;
+  padding: 2px 0;
+  background: rgba(0, 0, 0, 0.15);
+  min-height: 160px;
+  border: none !important;
+  border-radius: 4px;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.is-mobile .vera-input-wrapper {
+  min-height: 44px;
+}
+
+.is-mobile .vera-input {
+  min-height: 40px;
+  max-height: 120px;
+}
+
+.vera-input {
+  flex: 1;
+  resize: none;
+  border: none !important;
+  padding: 4px 10px;
+  font-size: 14px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: transparent !important;
+  color: var(--vera-text);
+  min-height: 150px;
+  max-height: 300px;
+  line-height: 1.4;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.vera-input:focus,
+.vera-input:hover,
+.vera-input:active {
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+.vera-input::placeholder {
+  color: var(--vera-text-faint);
+}
+
+.vera-send-btn {
+  background: var(--vera-accent);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.vera-send-btn:hover {
+  background: #7aa8fc;
+}
+
+.vera-send-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Toolbar */
+.vera-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 4px;
+}
+
+/* Model / Effort selector dropdowns */
+.vera-selector {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.vera-selector-current {
+  padding: 3px 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--vera-brand);
+  cursor: pointer;
+  border-radius: 3px;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.vera-selector-dropdown {
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  margin-bottom: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: #1a1a1a;
+  border: 1px solid var(--vera-border);
+  border-radius: 4px;
+  padding: 4px;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+  width: max-content;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease, visibility 0.15s ease;
+}
+
+.vera-selector:hover .vera-selector-dropdown {
+  opacity: 1;
+  visibility: visible;
+}
+
+.vera-selector-option {
+  padding: 4px 10px;
+  font-size: 12px;
+  color: var(--vera-text-muted);
+  cursor: pointer;
+  border-radius: 3px;
+  transition: color 0.1s ease;
+  white-space: nowrap;
+}
+
+.vera-selector-option:hover {
+  color: var(--vera-text);
+}
+
+.vera-selector-option.selected {
+  background: rgba(var(--vera-brand-rgb), 0.15);
+  color: var(--vera-brand);
+  font-weight: 500;
+}
+
+/* Power-ramping glow — models */
+.vera-selector-current[data-level="haiku"] {
+  color: #7a7a7a;
+  text-shadow: 0 0 4px rgba(122, 122, 122, 0.3);
+}
+
+.vera-selector-current[data-level="sonnet"] {
+  color: var(--vera-brand);
+  text-shadow: 0 0 6px rgba(var(--vera-brand-rgb), 0.4);
+}
+
+.vera-selector-current[data-level="opus"] {
+  color: #e8c87a;
+  text-shadow: 0 0 10px rgba(var(--vera-brand-rgb), 0.6), 0 0 20px rgba(var(--vera-brand-rgb), 0.3);
+}
+
+/* Power-ramping glow — effort */
+.vera-selector-current[data-level="low"] {
+  color: #7a7a7a;
+  text-shadow: 0 0 4px rgba(122, 122, 122, 0.3);
+}
+
+.vera-selector-current[data-level="med"] {
+  color: var(--vera-brand);
+  text-shadow: 0 0 6px rgba(var(--vera-brand-rgb), 0.4);
+}
+
+.vera-selector-current[data-level="high"] {
+  color: #e8c87a;
+  text-shadow: 0 0 10px rgba(var(--vera-brand-rgb), 0.6), 0 0 20px rgba(var(--vera-brand-rgb), 0.3);
+}
+
+/* Dropdown option glow to match */
+.vera-selector-option[data-level="haiku"],
+.vera-selector-option[data-level="low"] {
+  color: #7a7a7a;
+}
+
+.vera-selector-option[data-level="sonnet"],
+.vera-selector-option[data-level="med"] {
+  color: var(--vera-text-muted);
+}
+
+.vera-selector-option[data-level="opus"],
+.vera-selector-option[data-level="high"] {
+  color: var(--vera-text);
+}
+
+.vera-selector-option.selected[data-level="haiku"],
+.vera-selector-option.selected[data-level="low"] {
+  background: rgba(122, 122, 122, 0.12);
+  color: #999;
+  text-shadow: 0 0 4px rgba(122, 122, 122, 0.3);
+}
+
+.vera-selector-option.selected[data-level="sonnet"],
+.vera-selector-option.selected[data-level="med"] {
+  background: rgba(var(--vera-brand-rgb), 0.15);
+  color: var(--vera-brand);
+  text-shadow: 0 0 6px rgba(var(--vera-brand-rgb), 0.4);
+}
+
+.vera-selector-option.selected[data-level="opus"],
+.vera-selector-option.selected[data-level="high"] {
+  background: rgba(var(--vera-brand-rgb), 0.2);
+  color: #e8c87a;
+  text-shadow: 0 0 10px rgba(var(--vera-brand-rgb), 0.6), 0 0 20px rgba(var(--vera-brand-rgb), 0.3);
+}
+
+.vera-toolbar-spacer {
+  flex: 1;
+}
+
+.vera-toolbar-icon {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: var(--vera-text-faint);
+  padding: 4px;
+  border-radius: 3px;
+}
+
+.vera-toolbar-icon:hover {
+  color: var(--vera-accent);
+}
+
+.vera-toolbar-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.vera-toolbar-icon.vera-toolbar-active {
+  color: var(--vera-accent);
+}
+
+/* Whisper recording */
+.vera-whisper-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  position: relative;
+}
+
+.vera-whisper-btn.vera-recording {
+  color: #f87171;
+  animation: vera-pulse 1.5s ease-in-out infinite;
+}
+
+.vera-whisper-btn.vera-recording svg {
+  width: 20px;
+  height: 20px;
+}
+
+.vera-whisper-timer {
+  font-size: 12px;
+  color: #f87171;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.vera-whisper-badge {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: white;
+  background-color: #f87171;
+  border-radius: 3px;
+  padding: 1px 4px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* Whisper dropdown menu */
+.vera-whisper-dropdown {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  z-index: 100;
+  min-width: 160px;
+  background-color: #1a1a1a;
+  border: 1px solid var(--vera-border);
+  border-radius: 6px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+  padding: 4px 0;
+  margin-bottom: 4px;
+}
+
+.vera-whisper-dropdown-item {
+  padding: 8px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  color: var(--vera-text);
+  white-space: nowrap;
+}
+
+.vera-whisper-dropdown-item:hover {
+  color: #7aa8fc;
+}
+
+/* Chat history */
+.vera-history-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--vera-text-faint);
+  font-style: italic;
+}
+
+.vera-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.vera-history-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--vera-border);
+  cursor: pointer;
+}
+
+.vera-history-item:hover {
+}
+
+.vera-history-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.vera-history-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--vera-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vera-history-meta {
+  font-size: 11px;
+  color: var(--vera-text-faint);
+  margin-top: 2px;
+}
+
+.vera-history-preview {
+  font-size: 12px;
+  color: var(--vera-text-muted);
+  margin-top: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vera-history-delete {
+  display: flex;
+  color: var(--vera-text-faint);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.vera-history-delete:hover {
+  color: #f87171;
+}
+
+.vera-history-delete svg {
+  width: 14px;
+  height: 14px;
+}
+
+@keyframes vera-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* Preset quick-action chips */
+.vera-preset-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 16px;
+  max-width: 320px;
+}
+
+.vera-preset-chip {
+  background: rgba(196, 164, 107, 0.08);
+  border: 1px solid rgba(196, 164, 107, 0.2);
+  border-radius: 16px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--vera-brand);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.vera-preset-chip:hover {
+  background: rgba(196, 164, 107, 0.15);
+  border-color: rgba(196, 164, 107, 0.4);
+  color: #e8c87a;
+}
+
+.is-mobile .vera-preset-chips {
+  max-width: 100%;
+  padding: 0 12px;
+}
+
+.is-mobile .vera-preset-chip {
+  font-size: 14px;
+  padding: 8px 16px;
+}
+
+/* Tool call indicators (Claude Code backend) */
+.vera-tool-call {
+  padding: 4px 0;
+  font-size: 11px;
+}
+
+.vera-tool-call .vera-loading {
+  color: var(--vera-brand);
+}
+
+/* Status bar (between toolbar and messages) */
+.vera-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 10px;
+  min-height: 18px;
+  font-size: 11px;
+  font-family: 'Fira Code', monospace;
+}
+
+.vera-status {
+  color: var(--vera-brand, #c4a46b);
+  animation: vera-pulse 1.5s ease-in-out infinite;
+}
+
+.vera-status-done {
+  animation: none;
+  color: var(--vera-success, #34d399);
+}
+
+.vera-token-count {
+  color: var(--text-faint, #4a5568);
+  font-size: 10px;
+  margin-left: auto;
+}
+
+/* Permission label */
+.vera-perm-label {
+  font-size: 10px;
+  opacity: 0.7;
+}
+
+/* Mode banner (persistent until dismissed) */
+.vera-mode-banner {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: rgba(107, 159, 212, 0.08);
+  border-bottom: 1px solid rgba(107, 159, 212, 0.15);
+  font-size: 11px;
+  color: var(--vera-blue, #6b9fd4);
+}
+
+.vera-mode-banner-icon {
+  display: flex;
+  align-items: center;
+}
+
+.vera-mode-banner-icon svg {
+  width: 12px;
+  height: 12px;
+}
+
+.vera-mode-banner-label {
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+.vera-mode-banner-dismiss {
+  margin-left: auto;
+  cursor: pointer;
+  opacity: 0.5;
+  display: flex;
+  align-items: center;
+}
+
+.vera-mode-banner-dismiss:hover {
+  opacity: 1;
+}
+
+.vera-mode-banner-dismiss svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* Mobile adjustments */
+.is-mobile .vera-container {
+  font-size: 16px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.is-mobile .vera-messages {
+  padding: 8px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.is-mobile .vera-input {
+  font-size: 16px;
+  min-height: 40px;
+  max-height: 100px;
+}
+
+.is-mobile .vera-input-wrapper {
+  min-height: 44px;
+}
+
+.is-mobile .vera-input-area {
+  padding: 6px 8px;
+  padding-bottom: max(70px, calc(64px + env(safe-area-inset-bottom)));
+  flex-shrink: 0;
+}
+
+.is-mobile .vera-header {
+  flex-shrink: 0;
+}
+
+/* Status bar button */
+.vera-statusbar-btn {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 6px;
+  opacity: 0.75;
+  transition: opacity 0.15s;
+}
+.vera-statusbar-btn:hover {
+  opacity: 1;
+}
+.vera-statusbar-btn svg {
+  width: 14px;
+  height: 14px;
+}

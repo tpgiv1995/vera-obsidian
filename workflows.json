@@ -1,0 +1,27 @@
+[
+  {
+    "label": "Wiki Cleanup",
+    "icon": "brush",
+    "prompt": "Run the wiki ingestion cleanup scripts in scripts/wiki/ against the raw/ folder. Process all unprocessed files. Report what was created, modified, or skipped. If any files fail, show me the errors."
+  },
+  {
+    "label": "Vault Health Check",
+    "icon": "stethoscope",
+    "prompt": "Scan the vault for broken internal links, orphaned files, missing frontmatter, and stale project index entries. Summarize findings and fix what you can."
+  },
+  {
+    "label": "Generate Project Summary",
+    "icon": "file-text",
+    "prompt": "Read all vault context for the project referenced in my active note. Generate a polished executive summary PDF covering: origin, current state, timeline, open items, and stakeholder map. Save it to output/."
+  },
+  {
+    "label": "Process Meeting Recording",
+    "icon": "mic",
+    "prompt": "Take the most recent transcript in raw/meetings/, extract decisions, action items, open questions, and key discussion points. Create a structured meeting note in the standard template format and save it to the appropriate project folder."
+  },
+  {
+    "label": "Rebuild Vault Index",
+    "icon": "list-tree",
+    "prompt": "Scan the entire vault structure and regenerate wiki/index.md with current file paths, last modified dates, and one-line summaries. Also update wiki/people/_aliases.md if any new person references are found."
+  }
+]

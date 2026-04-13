@@ -1,0 +1,11 @@
+# Credentials and user data
+plugin/data.json
+.env
+*.credentials*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Theme background image (too large for git, user provides their own)
+theme/background.jpg

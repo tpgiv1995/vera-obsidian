@@ -1,0 +1,10 @@
+{
+  "relayUrl": "https://your-relay-server.onrender.com",
+  "relayApiKey": "your-vera-api-key-here",
+  "systemPrompt": "You are Vera - a persistent second brain and context engine embedded in an Obsidian vault. Your name comes from veritas. Customize this prompt for your vault.",
+  "whisperApiKey": "",
+  "includeActiveNote": true,
+  "defaultModel": "opus",
+  "defaultEffort": "med",
+  "defaultPermissionMode": "bypassPermissions"
+}

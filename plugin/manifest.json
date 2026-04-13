@@ -1,0 +1,9 @@
+{
+  "id": "vera-mobile",
+  "name": "Vera Mobile",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.5",
+  "description": "Mobile-compatible AI chat that connects to your Vera relay server. Uses your Claude subscription via a self-hosted relay.",
+  "author": "Pat Gordon",
+  "isDesktopOnly": false
+}

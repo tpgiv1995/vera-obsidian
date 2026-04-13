@@ -1,0 +1,16 @@
+# Render Blueprint — deploy with "New > Blueprint Instance" in Render dashboard
+services:
+  - type: web
+    name: vera-relay
+    runtime: node
+    plan: starter
+    buildCommand: npm install && chmod +x start.sh
+    startCommand: ./start.sh
+    healthCheckPath: /health
+    envVars:
+      - key: VERA_API_KEY
+        sync: false  # Set manually in Render dashboard
+      - key: CLAUDE_CREDENTIALS_B64
+        sync: false  # Set manually in Render dashboard
+      - key: NODE_ENV
+        value: production
